@@ -2249,8 +2249,15 @@
     import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
     import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-    // Opcional: cole seu objeto firebaseConfig aqui dentro se quiser deixar fixo para todos os aparelhos
-    const EMBEDDED_FIREBASE_CONFIG = null;
+    // Configuração embutida diretamente para conectar Pai e Mãe automaticamente ao abrir o domínio
+    const EMBEDDED_FIREBASE_CONFIG = {
+      apiKey: "AIzaSyAwEAFqW4Q4DYs7_GrqxUl0WtnbATDTrt0",
+      authDomain: "medicacao-theo.firebaseapp.com",
+      projectId: "medicacao-theo",
+      storageBucket: "medicacao-theo.firebasestorage.app",
+      messagingSenderId: "146990690862",
+      appId: "1:146990690862:web:b8d0ba68915ccb8901e5bf"
+    };
 
     let cloudDb = null;
     let cloudDocRef = null;
@@ -2283,21 +2290,20 @@
       }
     }
 
-    // Limpa código JS colado do Firebase (remove comentários // e /* */ e extrai chaves)
     function parseFirebaseSnippet(rawText) {
-      // Remove comentários de linha // ... e de bloco /* ... */
       const noComments = rawText
         .replace(/\/\*[\s\S]*?\*\//g, '')
-        .replace(/^\s*\/\/.*$/gm, '');
+        .replace(/\/\/.*$/gm, '');
 
-      const firstBrace = noComments.indexOf('{');
+      const anchorIdx = noComments.indexOf('firebaseConfig');
+      const searchStart = anchorIdx !== -1 ? anchorIdx : 0;
+      const firstBrace = noComments.indexOf('{', searchStart);
       const lastBrace = noComments.lastIndexOf('}');
-      if (firstBrace === -1 || lastBrace === -1) {
+      if (firstBrace === -1 || lastBrace === -1 || lastBrace <= firstBrace) {
         throw new Error('Bloco { ... } não encontrado');
       }
 
       let objStr = noComments.slice(firstBrace, lastBrace + 1);
-      // Converte chaves JS sem aspas em JSON válido e remove vírgula sobrando antes de }
       objStr = objStr
         .replace(/([{,]\s*)([a-zA-Z0-9_]+)\s*:/g, '$1"$2":')
         .replace(/,\s*}/g, '}');
@@ -2327,16 +2333,17 @@
     }
 
     function resolveFirebaseConfig() {
-      if (EMBEDDED_FIREBASE_CONFIG && EMBEDDED_FIREBASE_CONFIG.apiKey) {
-        return EMBEDDED_FIREBASE_CONFIG;
-      }
       const savedCustom = localStorage.getItem(CLOUD_CONFIG_KEY);
       if (savedCustom) {
         try {
-          return JSON.parse(savedCustom);
+          const parsed = JSON.parse(savedCustom);
+          if (parsed && parsed.apiKey && parsed.projectId) return parsed;
         } catch (e) {
           localStorage.removeItem(CLOUD_CONFIG_KEY);
         }
+      }
+      if (EMBEDDED_FIREBASE_CONFIG && EMBEDDED_FIREBASE_CONFIG.apiKey) {
+        return EMBEDDED_FIREBASE_CONFIG;
       }
       if (typeof __firebase_config !== 'undefined' && __firebase_config) {
         try {
@@ -2416,12 +2423,17 @@
           }
         }, (error) => {
           console.error('Erro Firestore onSnapshot:', error);
-          updateCloudBadge('error', 'Erro Permissão Nuvem');
+          updateCloudBadge('error', 'Erro Permissão Firestore');
         });
       } catch (err) {
         console.error('Erro ao iniciar Firebase:', err);
         localStorage.removeItem(CLOUD_CONFIG_KEY);
-        updateCloudBadge('error', 'Config. Nuvem Inválida');
+        if (err && err.code === 'auth/operation-not-allowed') {
+          updateCloudBadge('error', 'Ativar Login Anônimo no Firebase');
+          showToast('Ative o provedor "Anônimo" em Authentication no painel do Firebase.', 'error');
+        } else {
+          updateCloudBadge('error', `Erro Firebase: ${err?.code || 'Conexão'}`);
+        }
       }
     }
 
@@ -2463,7 +2475,7 @@
         await initCloudSync();
         showToast('Nuvem conectada! Agora Pai e Mãe sincronizam em tempo real.', 'success');
       } catch (e) {
-        showToast('Formato inválido. Copie apenas o bloco { apiKey: ..., projectId: ... }.', 'error');
+        showToast('Formato inválido. Verifique o bloco firebaseConfig.', 'error');
       }
     };
 
@@ -2480,7 +2492,7 @@
         tempInput.select();
         document.execCommand('copy');
         document.body.removeChild(tempInput);
-        showToast('Link de sincronização copiado! Envie no WhatsApp da sua esposa para conectar automaticamente.', 'success');
+        showToast('Link de sincronização copiado!', 'success');
       } catch (e) {
         showToast('Não foi possível gerar o link.', 'error');
       }
@@ -2493,7 +2505,7 @@
       if (unsubscribeCloud) unsubscribeCloud();
       document.getElementById('firebase-config-textarea').value = '';
       updateCloudBadge('local', 'Modo Local (Ativar Nuvem)');
-      showToast('Configuração de nuvem removida deste aparelho.', 'info');
+      showToast('Configuração personalizada removida.', 'info');
     };
 
     setTimeout(initCloudSync, 150);
