@@ -112,55 +112,6 @@
     </div>
   </div>
 
-  <!-- CABEÇALHO INTELIGENTE -->
-  <header class="bg-gradient-to-br from-teal-800 via-teal-700 to-emerald-700 text-white pt-5 pb-6 px-4 shadow-lg rounded-b-[2rem]">
-    <div class="max-w-3xl mx-auto">
-      <!-- Linha Superior: Paciente com Foto de Perfil e Seletor Pai/Mãe -->
-      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-        <div class="flex items-center gap-3.5">
-          <!-- Avatar Clicável para Foto do Théo -->
-          <div class="relative group shrink-0">
-            <label for="profile-photo-input" class="cursor-pointer block relative" title="Toque para escolher ou alterar a foto do Théo">
-              <div id="header-avatar-box" class="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-white/15 backdrop-blur-xs border-2 border-white/40 flex items-center justify-center text-2xl shadow-md overflow-hidden transition group-hover:border-white">
-                <i class="ph-fill ph-heartbeat text-teal-100"></i>
-              </div>
-              <span class="absolute -bottom-0.5 -right-0.5 w-6 h-6 rounded-full bg-white text-teal-800 shadow-md flex items-center justify-center text-xs border border-teal-100 group-hover:scale-110 transition">
-                <i class="ph-bold ph-camera"></i>
-              </span>
-            </label>
-            <input type="file" id="profile-photo-input" accept="image/*" onchange="handleProfilePhotoUpload(event)" class="hidden" />
-          </div>
-
-          <div>
-            <div class="flex items-center gap-2 flex-wrap">
-              <span class="text-[11px] font-semibold uppercase tracking-wider bg-white/15 px-2 py-0.5 rounded-full text-teal-50">Plano Terapêutico</span>
-              <button onclick="openCloudModal()" id="cloud-status-pill" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white/15 hover:bg-white/25 text-teal-50 flex items-center gap-1 transition cursor-pointer" title="Configurar ou verificar sincronização em nuvem">
-                <i class="ph-fill ph-cloud text-xs"></i>
-                <span id="cloud-status-text">Conectando...</span>
-              </button>
-              <span id="live-clock" class="text-xs font-medium text-teal-100 tabular-nums">--:--</span>
-            </div>
-            <h1 class="text-lg sm:text-xl font-extrabold tracking-tight leading-tight">Théo da Rocha Santos</h1>
-            <p class="text-xs text-teal-100/90">Dra. Thatyana Turassa Ernani • CRM 150384</p>
-          </div>
-        </div>
-  <!-- Modal de Escada de Titulação do Ácido Folínico -->
-  <div id="titration-modal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs hidden items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="bg-white rounded-t-3xl sm:rounded-3xl max-w-lg w-full max-h-[88vh] flex flex-col shadow-2xl">
-      <div class="p-5 border-b border-slate-100 flex items-center justify-between">
-        <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Protocolo Semanal</span>
-          <h3 class="text-lg font-bold text-slate-900">Ácido Folínico (12,5 mg/mL)</h3>
-          <p class="text-xs text-slate-500">Gotejador calibrado: 20 gotas/mL (0,625 mg/gota)</p>
-        </div>
-        <button onclick="closeTitrationModal()" class="w-10 h-10 rounded-2xl bg-slate-100 text-slate-600 flex items-center justify-center hover:bg-slate-200">
-          <i class="ph-bold ph-x text-lg"></i>
-        </button>
-      </div>
-      <div id="titration-list" class="p-5 overflow-y-auto space-y-2.5"></div>
-    </div>
-  </div>
-
   <!-- Modal de Sincronização em Nuvem (Pai & Mãe em Tempo Real) -->
   <div id="cloud-modal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs hidden items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="bg-white rounded-t-3xl sm:rounded-3xl max-w-lg w-full max-h-[90vh] flex flex-col shadow-2xl">
@@ -189,19 +140,18 @@
           </p>
         </div>
 
-        <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-4 space-y-2.5">
-          <h4 class="font-extrabold text-slate-900 text-sm">Como ativar no seu domínio do GitHub Pages (Grátis):</h4>
-          <ol class="list-decimal pl-4 space-y-1.5 text-slate-600 leading-relaxed">
-            <li>Acesse <strong>console.firebase.google.com</strong> e crie um projeto gratuito (ex: <code>medicacao-theo</code>).</li>
-            <li>No menu esquerdo, abra <strong>Criação → Firestore Database</strong>, clique em <em>Criar banco de dados</em> (modo de teste) e em <strong>Authentication</strong> ative o login <strong>Anônimo</strong>.</li>
-            <li>Nas <strong>Configurações do Projeto</strong> (ícone de engrenagem), adicione um aplicativo Web (<code>&lt;/&gt;</code>) e copie o bloco <code>firebaseConfig</code>.</li>
-            <li>Cole o código abaixo e clique em <strong>Salvar e Conectar</strong> (ou gere o link de convite para o celular da sua esposa!).</li>
+        <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-4 space-y-2">
+          <h4 class="font-extrabold text-slate-900 text-sm">Como conectar seu projeto Firebase:</h4>
+          <ol class="list-decimal pl-4 space-y-1 text-slate-600 leading-relaxed">
+            <li>No Firebase Console (<strong>medicacao-theo</strong>), copie o trecho <code>const firebaseConfig = { ... };</code>.</li>
+            <li>Cole na caixa abaixo e clique em <strong>Salvar e Conectar Nuvem</strong>.</li>
+            <li>Clique em <strong>Copiar Link p/ Esposa</strong> e envie no WhatsApp dela para conectar o celular dela com 1 toque.</li>
           </ol>
         </div>
 
         <div class="space-y-2">
           <label class="block font-bold text-slate-800">Configuração da Nuvem (cole o objeto firebaseConfig):</label>
-          <textarea id="firebase-config-textarea" rows="5" placeholder='Ex: { "apiKey": "AIza...", "authDomain": "...", "projectId": "medicacao-theo", ... }' class="w-full p-3 rounded-2xl border border-slate-300 font-mono text-[11px] focus:outline-none focus:border-teal-600"></textarea>
+          <textarea id="firebase-config-textarea" rows="5" placeholder='Cole aqui o bloco const firebaseConfig = { apiKey: "...", projectId: "medicacao-theo", ... };' class="w-full p-3 rounded-2xl border border-slate-300 font-mono text-[11px] focus:outline-none focus:border-teal-600"></textarea>
           <div class="flex flex-wrap gap-2">
             <button onclick="saveCustomCloudConfig()" class="flex-1 py-3 px-4 rounded-2xl bg-teal-700 hover:bg-teal-800 text-white font-extrabold text-xs transition flex items-center justify-center gap-1.5 shadow-xs">
               <i class="ph-bold ph-plugs-connected text-base"></i> Salvar e Conectar Nuvem
@@ -217,6 +167,49 @@
       </div>
     </div>
   </div>
+
+  <!-- CABEÇALHO INTELIGENTE -->
+  <header class="bg-gradient-to-br from-teal-800 via-teal-700 to-emerald-700 text-white pt-5 pb-6 px-4 shadow-lg rounded-b-[2rem]">
+    <div class="max-w-3xl mx-auto">
+      <!-- Linha Superior: Paciente com Foto de Perfil e Seletor Pai/Mãe -->
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <div class="flex items-center gap-3.5">
+          <!-- Avatar Clicável para Foto do Théo -->
+          <div class="relative group shrink-0">
+            <label for="profile-photo-input" class="cursor-pointer block relative" title="Toque para escolher ou alterar a foto do Théo">
+              <div id="header-avatar-box" class="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-white/15 backdrop-blur-xs border-2 border-white/40 flex items-center justify-center text-2xl shadow-md overflow-hidden transition group-hover:border-white">
+                <i class="ph-fill ph-heartbeat text-teal-100"></i>
+              </div>
+              <span class="absolute -bottom-0.5 -right-0.5 w-6 h-6 rounded-full bg-white text-teal-800 shadow-md flex items-center justify-center text-xs border border-teal-100 group-hover:scale-110 transition">
+                <i class="ph-bold ph-camera"></i>
+              </span>
+            </label>
+            <input type="file" id="profile-photo-input" accept="image/*" onchange="handleProfilePhotoUpload(event)" class="hidden" />
+          </div>
+
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-[11px] font-semibold uppercase tracking-wider bg-white/15 px-2 py-0.5 rounded-full text-teal-50">Plano Terapêutico</span>
+              <button onclick="openCloudModal()" id="cloud-status-pill" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white/15 hover:bg-white/25 text-teal-50 flex items-center gap-1 transition cursor-pointer" title="Configurar ou verificar sincronização em nuvem">
+                <i class="ph-fill ph-cloud text-xs"></i>
+                <span id="cloud-status-text">Modo Local (Ativar Nuvem)</span>
+              </button>
+              <span id="live-clock" class="text-xs font-medium text-teal-100 tabular-nums">--:--</span>
+            </div>
+            <h1 class="text-lg sm:text-xl font-extrabold tracking-tight leading-tight">Théo da Rocha Santos</h1>
+            <p class="text-xs text-teal-100/90">Dra. Thatyana Turassa Ernani • CRM 150384</p>
+          </div>
+        </div>
+
+        <!-- Seletor de Responsável Ativo (Pai / Mãe) -->
+        <div class="bg-teal-950/35 p-1 rounded-2xl flex items-center gap-1 border border-white/10">
+          <button onclick="setCaregiver('Pai')" id="role-pai" class="px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5">
+            <i class="ph-fill ph-user"></i> Pai
+          </button>
+          <button onclick="setCaregiver('Mãe')" id="role-mae" class="px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5">
+            <i class="ph-fill ph-user-circle"></i> Mãe
+          </button>
+        </div>
       </div>
 
       <!-- Navegador de Data Inteligente -->
@@ -461,7 +454,7 @@
       </div>
     </section>
 
-    <!-- ABA 3: HISTÓRICO AUDITÁVEL -->
+    <!-- ABA 4: HISTÓRICO AUDITÁVEL -->
     <section id="view-historico" class="hidden space-y-4">
       <div class="bg-white rounded-3xl p-5 border border-slate-200/80 shadow-xs">
         <div class="flex items-center justify-between gap-2 mb-4">
@@ -477,7 +470,7 @@
       </div>
     </section>
 
-    <!-- ABA 4: RECEITA MÉDICA & ALERTAS -->
+    <!-- ABA 5: RECEITA MÉDICA & ALERTAS -->
     <section id="view-receita" class="hidden space-y-5">
       <!-- Notificações e Agenda -->
       <div class="bg-white rounded-3xl p-5 border border-slate-200/80 shadow-xs space-y-4">
@@ -682,9 +675,7 @@
           noite: '20:30'
         },
         graceMinutes: 30,
-        // logs[YYYY-MM-DD][taskId] = { time: '08:12', caregiver: 'Pai', doseText: '4 gotas', medName: '...' }
         logs: {},
-        // extraWashes[YYYY-MM-DD] = [ { time: '14:20', caregiver: 'Mãe' } ]
         extraWashes: {},
         notifiedKeys: {}
       };
@@ -717,24 +708,586 @@
       } catch (e) {
         showToast('Erro ao salvar dados no navegador.', 'error');
       }
-      if (typeof pushStateToCloud === 'function') {
-        pushStateToCloud();
+      if (typeof window.pushStateToCloud === 'function') {
+        window.pushStateToCloud();
+      }
+    }
+
+    /**
+     * ============================================================================
+     * FUNÇÕES DE DATA E CÁLCULO TERAPÊUTICO (MOTOR DE TITULAÇÃO E CICLOS)
+     * ============================================================================
+     */
+    function getTodayISO() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function parseISOToLocalNoon(isoStr) {
+      const [y, m, d] = isoStr.split('-').map(Number);
+      return new Date(y, m - 1, d, 12, 0, 0, 0);
+    }
+
+    function diffDaysInclusive(startISO, targetISO) {
+      const start = parseISOToLocalNoon(startISO);
+      const target = parseISOToLocalNoon(targetISO);
+      const diffMs = target.getTime() - start.getTime();
+      const diffDays = Math.round(diffMs / (1000 * 60 * 60 * 24));
+      return diffDays + 1;
+    }
+
+    function addDaysISO(isoStr, daysToAdd) {
+      const dt = parseISOToLocalNoon(isoStr);
+      dt.setDate(dt.getDate() + daysToAdd);
+      const y = dt.getFullYear();
+      const m = String(dt.getMonth() + 1).padStart(2, '0');
+      const d = String(dt.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function formatISOToBR(isoStr) {
+      if (!isoStr) return '--/--/----';
+      const [y, m, d] = isoStr.split('-');
+      return `${d}/${m}/${y}`;
+    }
+
+    function formatISOShortBR(isoStr) {
+      if (!isoStr) return '--/--';
+      const [y, m, d] = isoStr.split('-');
+      return `${d}/${m}`;
+    }
+
+    function isFutureDate(isoStr) {
+      return isoStr > getTodayISO();
+    }
+
+    function getWeekdayName(isoStr) {
+      const dt = parseISOToLocalNoon(isoStr);
+      return dt.toLocaleDateString('pt-BR', { weekday: 'long' });
+    }
+
+    function getFolinicStatus(targetISO) {
+      const startISO = appState.startDates.acido_folinico;
+      const dayNumber = diffDaysInclusive(startISO, targetISO);
+
+      if (dayNumber < 1) {
+        return {
+          active: false,
+          week: 0,
+          dayNumber,
+          drops: 0,
+          mgDay: '0 mg/dia',
+          statusText: `Inicia em ${formatISOToBR(startISO)}`,
+          daysLeftInWeek: 0,
+          nextDrops: 2
+        };
+      }
+
+      const weekIndex = Math.min(Math.floor((dayNumber - 1) / 7), 11);
+      const currentEntry = FOLINIC_SCHEDULE[weekIndex];
+      const exactWeek = Math.floor((dayNumber - 1) / 7) + 1;
+      const dayInWeek = ((dayNumber - 1) % 7) + 1;
+      const daysLeftInWeek = 7 - dayInWeek;
+
+      const nextEntry = weekIndex < 11 ? FOLINIC_SCHEDULE[weekIndex + 1] : null;
+      const nextChangeDate = nextEntry ? addDaysISO(startISO, exactWeek * 7) : null;
+
+      return {
+        active: true,
+        week: exactWeek,
+        cappedWeek: currentEntry.week,
+        dayNumber,
+        dayInWeek,
+        drops: currentEntry.dropsPerDose,
+        mgDay: currentEntry.mgDay,
+        daysLeftInWeek,
+        nextDrops: nextEntry ? nextEntry.dropsPerDose : null,
+        nextChangeDate,
+        statusText: exactWeek >= 12 ? 'Semana 12+ (Dose-alvo)' : `Semana ${exactWeek} de 12 (Dia ${dayInWeek}/7)`
+      };
+    }
+
+    function getAlbendazolStatus(targetISO) {
+      const startISO = appState.startDates.albendazol;
+      const dayNumber = diffDaysInclusive(startISO, targetISO);
+
+      if (dayNumber < 1) {
+        return {
+          phase: 'future',
+          showTask: false,
+          badge: `Inicia em ${formatISOShortBR(startISO)}`,
+          detail: 'Aguardando data de início'
+        };
+      }
+      if (dayNumber >= 1 && dayNumber <= 5) {
+        return {
+          phase: 'cycle1',
+          showTask: true,
+          badge: `Ciclo 1 • Dia ${dayNumber} de 5`,
+          detail: 'Dar 10 mL, via oral, 1x ao dia'
+        };
+      }
+      if (dayNumber >= 6 && dayNumber <= 12) {
+        const pauseDay = dayNumber - 5;
+        const repeatDate = addDaysISO(startISO, 12);
+        return {
+          phase: 'pause',
+          showTask: false,
+          badge: `Pausa • Dia ${pauseDay} de 7`,
+          detail: `Intervalo de 7 dias. Repetição de 5 dias inicia em ${formatISOToBR(repeatDate)}`
+        };
+      }
+      if (dayNumber >= 13 && dayNumber <= 17) {
+        const repDay = dayNumber - 12;
+        return {
+          phase: 'cycle2',
+          showTask: true,
+          badge: `Repetição (Ciclo 2) • Dia ${repDay} de 5`,
+          detail: 'Dar 10 mL, via oral, 1x ao dia (último ciclo)'
+        };
+      }
+      return {
+        phase: 'completed',
+        showTask: false,
+        badge: 'Ciclo Concluído ✓',
+        detail: 'Os dois ciclos de 5 dias com intervalo de 7 dias já foram finalizados'
+      };
+    }
+
+    function getAvamysStatus(targetISO) {
+      const startISO = appState.startDates.avamys;
+      const dayNumber = diffDaysInclusive(startISO, targetISO);
+
+      if (dayNumber < 1) {
+        return { active: false, dayNumber, badge: `Inicia em ${formatISOShortBR(startISO)}` };
+      }
+      if (dayNumber <= 90) {
+        return { active: true, dayNumber, badge: `Dia ${dayNumber} de 90` };
+      }
+      return { active: true, dayNumber, badge: `Dia ${dayNumber} (Após 90 dias)` };
+    }
+
+    function buildDailySchedule(targetISO) {
+      const folinic = getFolinicStatus(targetISO);
+      const albendazol = getAlbendazolStatus(targetISO);
+      const avamys = getAvamysStatus(targetISO);
+
+      const tasks = [];
+
+      // --- TURNO 1: MANHÃ ---
+      tasks.push({
+        id: 'cloreto_manha',
+        medId: 'cloreto_sodio',
+        shift: 'manha',
+        stepOrder: 'Passo 1 (Antes do Avamys)',
+        name: 'Cloreto de Sódio 0,9% — Lavagem Nasal',
+        doseHighlight: '10 mL em cada narina',
+        instructions: 'Lavar com seringa ou garrafa de alto volume até sair transparente. Assoar gentilmente antes de aplicar o Avamys.',
+        badge: 'Preparo Nasal',
+        color: 'sky',
+        icon: 'ph-drop'
+      });
+
+      tasks.push({
+        id: 'avamys_manha',
+        medId: 'avamys',
+        shift: 'manha',
+        stepOrder: 'Passo 2 (Após lavagem)',
+        name: 'Avamys 27,5 mcg/dose (Spray Nasal)',
+        doseHighlight: '1 jato em cada narina',
+        instructions: 'Aplicar logo após a lavagem nasal com soro fisiológico.',
+        badge: avamys.badge,
+        color: 'indigo',
+        icon: 'ph-wind'
+      });
+
+      tasks.push({
+        id: 'folinico_manha',
+        medId: 'acido_folinico',
+        shift: 'manha',
+        name: 'Ácido Folínico (12,5 mg/mL)',
+        doseHighlight: folinic.active ? `${folinic.drops} gotas (1ª dose do dia)` : folinic.statusText,
+        instructions: `Gotejador calibrado (20 gotas/mL). Dose total hoje: ${folinic.mgDay} (dividida em manhã e tarde).`,
+        badge: folinic.active ? `Semana ${folinic.week} • Dia ${folinic.dayInWeek}/7` : 'Aguardando início',
+        color: 'teal',
+        icon: 'ph-eyedropper',
+        isFolinic: true
+      });
+
+      tasks.push({
+        id: 'nac_manha',
+        medId: 'nac',
+        shift: 'manha',
+        name: 'N-acetilcisteína (NAC) 600mg',
+        doseHighlight: '1 dose (sachê ou cápsula sprinkle)',
+        instructions: 'Administrar via oral, dose única diária pela manhã.',
+        badge: 'Uso Contínuo',
+        color: 'emerald',
+        icon: 'ph-pill'
+      });
+
+      tasks.push({
+        id: 'calma_manha',
+        medId: 'formula_calma',
+        shift: 'manha',
+        name: 'Fórmula da Calma (Manipulado)',
+        doseHighlight: '1 dose (1ª tomada do dia)',
+        instructions: 'L-theanina 75mg, L-taurina 150mg, Glicina 150mg, Magnésio 50mg, Mio-inositol 250mg, GABA 100mg.',
+        badge: 'Manhã (1/2)',
+        color: 'purple',
+        icon: 'ph-sparkle'
+      });
+
+      // --- TURNO 2: ALMOÇO ---
+      tasks.push({
+        id: 'omega3_almoco',
+        medId: 'omega3',
+        shift: 'almoco',
+        name: 'Ômega 3 (DHA / EPA)',
+        doseHighlight: '1 dose junto com refeição gordurosa',
+        instructions: 'Oferecer durante o almoço (ou refeição com gordura boa) para melhor absorção.',
+        badge: 'Uso Contínuo',
+        color: 'orange',
+        icon: 'ph-fish'
+      });
+
+      if (albendazol.showTask) {
+        tasks.push({
+          id: 'albendazol_dia',
+          medId: 'albendazol',
+          shift: 'almoco',
+          name: 'Albendazol 40mg/mL (Suspensão Oral)',
+          doseHighlight: '10 mL, via oral',
+          instructions: albendazol.detail,
+          badge: albendazol.badge,
+          color: 'amber',
+          icon: 'ph-flask'
+        });
+      }
+
+      // --- TURNO 3: TARDE ---
+      tasks.push({
+        id: 'folinico_tarde',
+        medId: 'acido_folinico',
+        shift: 'tarde',
+        name: 'Ácido Folínico (12,5 mg/mL)',
+        doseHighlight: folinic.active ? `${folinic.drops} gotas (2ª dose do dia)` : folinic.statusText,
+        instructions: `Mesma dosagem da manhã (${folinic.drops} gotas). Conferir gotejador calibrado 20 gotas/mL.`,
+        badge: folinic.active ? `Semana ${folinic.week} • Dia ${folinic.dayInWeek}/7` : 'Aguardando início',
+        color: 'teal',
+        icon: 'ph-eyedropper',
+        isFolinic: true
+      });
+
+      // --- TURNO 4: NOITE / PÓS-JANTAR ---
+      tasks.push({
+        id: 'cloreto_noite',
+        medId: 'cloreto_sodio',
+        shift: 'noite',
+        stepOrder: 'Passo 1 (Antes do Avamys)',
+        name: 'Cloreto de Sódio 0,9% — Lavagem Nasal',
+        doseHighlight: '10 mL em cada narina',
+        instructions: 'Lavar as narinas antes de aplicar o spray nasal da noite.',
+        badge: 'Preparo Nasal',
+        color: 'sky',
+        icon: 'ph-drop'
+      });
+
+      tasks.push({
+        id: 'avamys_noite',
+        medId: 'avamys',
+        shift: 'noite',
+        stepOrder: 'Passo 2 (Após lavagem)',
+        name: 'Avamys 27,5 mcg/dose (Spray Nasal)',
+        doseHighlight: '1 jato em cada narina',
+        instructions: 'Aplicar após a lavagem nasal noturna.',
+        badge: avamys.badge,
+        color: 'indigo',
+        icon: 'ph-wind'
+      });
+
+      tasks.push({
+        id: 'calma_noite',
+        medId: 'formula_calma',
+        shift: 'noite',
+        name: 'Fórmula da Calma (Manipulado)',
+        doseHighlight: '1 dose (após o jantar)',
+        instructions: 'Administrar após o jantar conforme prescrição médica.',
+        badge: 'Pós-Jantar (2/2)',
+        color: 'purple',
+        icon: 'ph-sparkle'
+      });
+
+      return { tasks, folinic, albendazol, avamys };
+    }
+
+    /**
+     * ============================================================================
+     * RENDERIZAÇÃO DA INTERFACE (CABEÇALHO, ALERTAS, TURNOS, CICLOS E HISTÓRICO)
+     * ============================================================================
+     */
+    function renderAll() {
+      renderProfilePhoto();
+      updateHeaderControls();
+      renderAlertsSystem();
+      renderSmartBanner();
+      renderShifts();
+      renderStartDatesTab();
+      renderHistoryTab();
+      renderSettingsInputs();
+    }
+
+    function timeToMinutes(hhmm) {
+      if (!hhmm || !hhmm.includes(':')) return 0;
+      const [h, m] = hhmm.split(':').map(Number);
+      return (h * 60) + m;
+    }
+
+    function collectOverdueAlerts() {
+      const todayISO = getTodayISO();
+      const now = new Date();
+      const nowMinutes = now.getHours() * 60 + now.getMinutes();
+      const grace = Number(appState.graceMinutes ?? 30);
+
+      const shiftLabels = {
+        manha: 'Manhã',
+        almoco: 'Almoço',
+        tarde: 'Tarde',
+        noite: 'Noite / Pós-Jantar'
+      };
+
+      const startList = Object.values(appState.startDates || {}).filter(Boolean).sort();
+      const earliestStart = startList.length > 0 ? startList[0] : todayISO;
+      const minScanDate = addDaysISO(todayISO, -14);
+      let cursorDate = earliestStart > minScanDate ? earliestStart : minScanDate;
+      if (cursorDate > todayISO) cursorDate = todayISO;
+
+      const todayAlerts = [];
+      const pastAlerts = [];
+
+      while (cursorDate <= todayISO) {
+        const { tasks } = buildDailySchedule(cursorDate);
+        const dayLogs = appState.logs[cursorDate] || {};
+
+        tasks.forEach(task => {
+          if (dayLogs[task.id]) return;
+
+          const medStart = appState.startDates[task.medId] || earliestStart;
+          if (cursorDate < medStart) return;
+
+          const schedTime = appState.shiftTimes[task.shift] || '08:00';
+          const deadlineMinutes = timeToMinutes(schedTime) + grace;
+
+          if (cursorDate < todayISO) {
+            pastAlerts.push({
+              dateStr: cursorDate,
+              task,
+              shiftLabel: shiftLabels[task.shift],
+              schedTime,
+              delayLabel: cursorDate === addDaysISO(todayISO, -1) ? 'Ontem (não confirmada)' : `Dia ${formatISOShortBR(cursorDate)} (não confirmada)`
+            });
+          } else if (cursorDate === todayISO && nowMinutes >= deadlineMinutes) {
+            const diffMin = nowMinutes - timeToMinutes(schedTime);
+            const hrs = Math.floor(diffMin / 60);
+            const mins = diffMin % 60;
+            const delayText = hrs > 0 ? `${hrs}h ${mins}min de atraso` : `${mins} min de atraso`;
+
+            todayAlerts.push({
+              dateStr: cursorDate,
+              task,
+              shiftLabel: shiftLabels[task.shift],
+              schedTime,
+              delayLabel: `Previsto às ${schedTime} (${delayText})`
+            });
+          }
+        });
+
+        cursorDate = addDaysISO(cursorDate, 1);
+      }
+
+      return {
+        todayAlerts,
+        pastAlerts,
+        totalCount: todayAlerts.length + pastAlerts.length
+      };
+    }
+
+    function renderAlertsSystem() {
+      const { todayAlerts, pastAlerts, totalCount } = collectOverdueAlerts();
+
+      const navBadge = document.getElementById('alert-nav-badge');
+      if (navBadge) {
+        if (totalCount > 0) {
+          navBadge.textContent = totalCount > 99 ? '99+' : String(totalCount);
+          navBadge.classList.remove('hidden');
+          navBadge.classList.add('animate-pulse-soft');
+        } else {
+          navBadge.classList.add('hidden');
+          navBadge.classList.remove('animate-pulse-soft');
+        }
+      }
+
+      const inlineBanner = document.getElementById('overdue-inline-banner');
+      if (inlineBanner) {
+        if (totalCount > 0) {
+          const previewNames = [...todayAlerts, ...pastAlerts]
+            .slice(0, 3)
+            .map(a => `${a.task.name} (${a.shiftLabel})`)
+            .join(' • ');
+          const extraMore = totalCount > 3 ? ` e mais ${totalCount - 3}...` : '';
+
+          inlineBanner.className = 'bg-rose-50 border-2 border-rose-400/80 rounded-3xl p-4 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+          inlineBanner.innerHTML = `
+            <div class="flex items-start gap-3">
+              <div class="w-10 h-10 rounded-2xl bg-rose-600 text-white flex items-center justify-center text-xl shrink-0 animate-pulse-soft">
+                <i class="ph-fill ph-warning-octagon"></i>
+              </div>
+              <div>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="text-[11px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-rose-600 text-white">
+                    Atenção • ${totalCount} ${totalCount === 1 ? 'Medicação Pendente' : 'Medicações Pendentes'}
+                  </span>
+                </div>
+                <p class="text-xs sm:text-sm font-extrabold text-rose-950 mt-1">
+                  Há ${totalCount === 1 ? '1 dose fora do período previsto' : `${totalCount} doses fora do período previsto`} sem confirmação!
+                </p>
+                <p class="text-[11px] text-rose-800 mt-0.5 line-clamp-2">${previewNames}${extraMore}</p>
+              </div>
+            </div>
+            <button onclick="switchTab('alertas')" class="w-full sm:w-auto py-2.5 px-4 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-xs transition shrink-0 flex items-center justify-center gap-1.5 shadow-xs">
+              <i class="ph-bold ph-bell-ringing text-base"></i> Revisar Alertas (${totalCount})
+            </button>
+          `;
+        } else {
+          inlineBanner.className = 'hidden';
+          inlineBanner.innerHTML = '';
+        }
+      }
+
+      const graceSelect = document.getElementById('grace-minutes-select');
+      if (graceSelect) graceSelect.value = String(appState.graceMinutes ?? 30);
+
+      const listContainer = document.getElementById('alerts-list-container');
+      const headerIcon = document.getElementById('alerts-header-icon');
+      if (!listContainer) return;
+
+      if (totalCount === 0) {
+        if (headerIcon) {
+          headerIcon.className = 'w-11 h-11 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-2xl shrink-0';
+          headerIcon.innerHTML = '<i class="ph-fill ph-check-circle"></i>';
+        }
+        listContainer.innerHTML = `
+          <div class="text-center py-10 px-4 bg-emerald-50/70 rounded-3xl border border-emerald-200">
+            <div class="w-14 h-14 rounded-full bg-emerald-600 text-white flex items-center justify-center text-3xl mx-auto mb-3 shadow-xs">
+              <i class="ph-bold ph-check"></i>
+            </div>
+            <h3 class="text-base font-extrabold text-emerald-950">Tudo em dia! Nenhum alerta pendente</h3>
+            <p class="text-xs text-emerald-800 mt-1 max-w-md mx-auto leading-relaxed">
+              Todas as medicações programadas até o momento foram devidamente confirmadas dentro do período adequado.
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      if (headerIcon) {
+        headerIcon.className = 'w-11 h-11 rounded-2xl bg-rose-100 text-rose-700 flex items-center justify-center text-2xl shrink-0 animate-pulse-soft';
+        headerIcon.innerHTML = '<i class="ph-fill ph-warning-octagon"></i>';
+      }
+
+      const renderGroup = (title, subtitle, items, badgeStyle) => {
+        if (items.length === 0) return '';
+        const rows = items.map(item => `
+          <div class="p-4 rounded-2xl border border-rose-200 bg-rose-50/45 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full ${badgeStyle}">
+                  ${item.delayLabel}
+                </span>
+                <span class="text-[11px] font-bold text-slate-600">Turno: ${item.shiftLabel}</span>
+              </div>
+              <h4 class="text-sm font-extrabold text-slate-900">${item.task.name}</h4>
+              <p class="text-xs font-bold text-teal-800">${item.task.doseHighlight}</p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button onclick="jumpToDateAndTab('${item.dateStr}')" class="py-2.5 px-3 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 font-bold text-xs transition" title="Ver na rotina do dia">
+                Abrir Dia
+              </button>
+              <button onclick="confirmAlertTask('${item.dateStr}', '${item.task.id}')" class="py-2.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-xs transition flex items-center gap-1.5 shadow-xs">
+                <i class="ph-bold ph-check-circle text-base"></i> Confirmar Agora
+              </button>
+            </div>
+          </div>
+        `).join('');
+
+        return `
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="text-sm font-extrabold text-slate-900">${title} (${items.length})</h3>
+                <p class="text-[11px] text-slate-500">${subtitle}</p>
+              </div>
+            </div>
+            <div class="space-y-2.5">${rows}</div>
+          </div>
+        `;
+      };
+
+      listContainer.innerHTML =
+        renderGroup(
+          'Atrasadas Hoje',
+          'Medicações de hoje cujo horário do turno + tolerância já passou sem confirmação',
+          todayAlerts,
+          'bg-rose-600 text-white'
+        ) +
+        renderGroup(
+          'Pendências de Dias Anteriores',
+          'Doses não confirmadas nos dias anteriores desde o início do tratamento',
+          pastAlerts,
+          'bg-amber-600 text-white'
+        );
+    }
+
+    function renderProfilePhoto() {
+      const headerBox = document.getElementById('header-avatar-box');
+      const settingsPreview = document.getElementById('settings-avatar-preview');
+      const btnRemove = document.getElementById('btn-remove-photo');
+
+      if (appState.profilePhoto) {
+        if (headerBox) {
+          headerBox.innerHTML = `<img src="${appState.profilePhoto}" alt="Foto de perfil do Théo" class="w-full h-full object-cover" />`;
+        }
+        if (settingsPreview) {
+          settingsPreview.innerHTML = `<img src="${appState.profilePhoto}" alt="Foto do Théo" class="w-full h-full object-cover" />`;
+        }
+        if (btnRemove) btnRemove.classList.remove('hidden');
+      } else {
+        if (headerBox) {
+          headerBox.innerHTML = `<i class="ph-fill ph-heartbeat text-teal-100"></i>`;
+        }
+        if (settingsPreview) {
+          settingsPreview.innerHTML = `<i class="ph-fill ph-user"></i>`;
+        }
+        if (btnRemove) btnRemove.classList.add('hidden');
       }
     }
 
     function updateHeaderControls() {
-      // Botões Pai / Mãe
       const btnPai = document.getElementById('role-pai');
       const btnMae = document.getElementById('role-mae');
-      if (appState.caregiver === 'Pai') {
-        btnPai.className = 'px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 bg-white text-teal-900 shadow-xs';
-        btnMae.className = 'px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 text-teal-100 hover:bg-white/10';
-      } else {
-        btnMae.className = 'px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 bg-white text-teal-900 shadow-xs';
-        btnPai.className = 'px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 text-teal-100 hover:bg-white/10';
+      if (btnPai && btnMae) {
+        if (appState.caregiver === 'Pai') {
+          btnPai.className = 'px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 bg-white text-teal-900 shadow-xs';
+          btnMae.className = 'px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 text-teal-100 hover:bg-white/10';
+        } else {
+          btnMae.className = 'px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 bg-white text-teal-900 shadow-xs';
+          btnPai.className = 'px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 text-teal-100 hover:bg-white/10';
+        }
       }
 
-      // Data selecionada
       const todayISO = getTodayISO();
       const badge = document.getElementById('selected-date-badge');
       if (selectedDateStr === todayISO) {
@@ -758,7 +1311,6 @@
       document.getElementById('selected-date-display').innerHTML = `${formatISOToBR(selectedDateStr)} <i class="ph-bold ph-calendar-blank text-sm text-teal-200"></i>`;
       document.getElementById('date-picker').value = selectedDateStr;
 
-      // Barra de progresso
       const { tasks } = buildDailySchedule(selectedDateStr);
       const dayLogs = appState.logs[selectedDateStr] || {};
       const completedCount = tasks.filter(t => !!dayLogs[t.id]).length;
@@ -816,7 +1368,6 @@
         `;
       }
 
-      // Aviso de pausa ou conclusão do Albendazol (quando não está na lista de tarefas do dia)
       let albendazolNotice = '';
       if (!albendazol.showTask && albendazol.phase !== 'future') {
         const bgClass = albendazol.phase === 'pause' ? 'bg-amber-50 border-amber-200 text-amber-950' : 'bg-slate-100 border-slate-200 text-slate-700';
@@ -925,7 +1476,6 @@
                   </div>
                 </div>
 
-                <!-- Botão Tátil de Validação ou Bloqueio Futuro -->
                 <div class="shrink-0 flex flex-col items-stretch sm:items-end gap-1.5">
                   ${actionControlHtml}
                 </div>
@@ -957,7 +1507,6 @@
         `;
       }).join('');
 
-      // Atualiza contador e botão de lavagens extras (também bloqueado para datas futuras)
       const extras = appState.extraWashes[selectedDateStr] || [];
       document.getElementById('extra-wash-count').textContent = `${extras.length} extra${extras.length === 1 ? '' : 's'} neste dia`;
 
@@ -1030,7 +1579,6 @@
       const container = document.getElementById('history-list');
       const allEntries = [];
 
-      // Doses regulares
       Object.entries(appState.logs).forEach(([dateStr, tasksObj]) => {
         Object.entries(tasksObj).forEach(([taskId, entry]) => {
           allEntries.push({
@@ -1044,7 +1592,6 @@
         });
       });
 
-      // Lavagens extras
       Object.entries(appState.extraWashes).forEach(([dateStr, list]) => {
         list.forEach(item => {
           allEntries.push({
@@ -1058,7 +1605,6 @@
         });
       });
 
-      // Ordena do mais recente para o mais antigo
       allEntries.sort((a, b) => {
         if (a.dateStr !== b.dateStr) return b.dateStr.localeCompare(a.dateStr);
         return b.time.localeCompare(a.time);
@@ -1261,11 +1807,6 @@
       showToast(`Lavagem nasal avulsa registrada por ${appState.caregiver} às ${timeStr}.`, 'success');
     }
 
-    /**
-     * ============================================================================
-     * UPLOAD E COMPRESSÃO DE FOTO DE PERFIL DO THÉO
-     * ============================================================================
-     */
     function handleProfilePhotoUpload(event) {
       const file = event.target.files[0];
       if (!file) return;
@@ -1274,7 +1815,6 @@
       reader.onload = function(e) {
         const img = new Image();
         img.onload = function() {
-          // Recorta centralizado (quadrado) e redimensiona para 180x180px JPEG leve
           const size = 180;
           const canvas = document.createElement('canvas');
           canvas.width = size;
@@ -1355,11 +1895,6 @@
       );
     }
 
-    /**
-     * ============================================================================
-     * MODAL ESCADA DE TITULAÇÃO DO ÁCIDO FOLÍNICO
-     * ============================================================================
-     */
     function openTitrationModal() {
       const { week: currentWeek } = getFolinicStatus(selectedDateStr);
       const startISO = appState.startDates.acido_folinico;
@@ -1402,11 +1937,6 @@
       modal.classList.remove('flex');
     }
 
-    /**
-     * ============================================================================
-     * COMPARTILHAMENTO WHATSAPP, BACKUP JSON E CALENDÁRIO (.ICS)
-     * ============================================================================
-     */
     function shareWhatsAppSummary() {
       const { tasks, folinic } = buildDailySchedule(selectedDateStr);
       const dayLogs = appState.logs[selectedDateStr] || {};
@@ -1445,7 +1975,7 @@
         tempInput.select();
         document.execCommand('copy');
         document.body.removeChild(tempInput);
-        showToast('Código copiado! Cole no outro celular na aba Início / Ciclos.', 'success');
+        showToast('Código copiado! Cole no outro celular na aba Ciclos.', 'success');
       } catch (e) {
         showToast('Não foi possível gerar o código.', 'error');
       }
@@ -1501,7 +2031,6 @@
       reader.readAsText(file);
     }
 
-    // Gera arquivo .ics para criar alarmes recorrentes na agenda nativa do celular
     function downloadICS() {
       const startClean = getTodayISO().replace(/-/g, '');
       const events = [
@@ -1566,11 +2095,6 @@
       showToast('Arquivo .ics gerado! Abra-o para adicionar os alarmes diários na agenda do celular.', 'success');
     }
 
-    /**
-     * ============================================================================
-     * NOTIFICAÇÕES DO NAVEGADOR, SOM (TONE.JS) E RELÓGIO EM TEMPO REAL
-     * ============================================================================
-     */
     async function requestBrowserNotifications() {
       if (!('Notification' in window)) {
         showToast('Este navegador não suporta notificações push.', 'error');
@@ -1617,7 +2141,6 @@
         const clockEl = document.getElementById('live-clock');
         if (clockEl) clockEl.textContent = `${hh}:${mm}:${ss}`;
 
-        // Verifica se bateu o horário exato de algum turno hoje
         const currentHHMM = `${hh}:${mm}`;
         const todayISO = getTodayISO();
         const shiftNames = { manha: 'Manhã', almoco: 'Almoço', tarde: 'Tarde', noite: 'Noite / Pós-Jantar' };
@@ -1636,7 +2159,6 @@
           }
         });
 
-        // Reavalia alertas de atraso a cada virada de minuto
         if (ss === '00') {
           renderAlertsSystem();
           if (currentTab === 'rotina') renderShifts();
@@ -1647,11 +2169,6 @@
       setInterval(tick, 1000);
     }
 
-    /**
-     * ============================================================================
-     * COMPONENTES VISUAIS: TOAST E MODAL DE CONFIRMAÇÃO
-     * ============================================================================
-     */
     function showToast(message, type = 'info') {
       const container = document.getElementById('toast-container');
       const el = document.createElement('div');
@@ -1693,11 +2210,6 @@
       modal.classList.add('flex');
     }
 
-    /**
-     * ============================================================================
-     * INICIALIZAÇÃO DO PWA (MANIFEST DINÂMICO) E BOOT DO APP
-     * ============================================================================
-     */
     function registerInlineManifest() {
       try {
         const manifest = {
@@ -1720,9 +2232,7 @@
         link.rel = 'manifest';
         link.href = URL.createObjectURL(blob);
         document.head.appendChild(link);
-      } catch (e) {
-        // Ignora se o navegador bloquear manifest blob
-      }
+      } catch (e) {}
     }
 
     window.addEventListener('DOMContentLoaded', () => {
@@ -1738,6 +2248,9 @@
     import { initializeApp, deleteApp, getApps } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
     import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
     import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // Opcional: cole seu objeto firebaseConfig aqui dentro se quiser deixar fixo para todos os aparelhos
+    const EMBEDDED_FIREBASE_CONFIG = null;
 
     let cloudDb = null;
     let cloudDocRef = null;
@@ -1770,7 +2283,32 @@
       }
     }
 
-    // Verifica se veio configuração via link mágico (?cloud=...)
+    // Limpa código JS colado do Firebase (remove comentários // e /* */ e extrai chaves)
+    function parseFirebaseSnippet(rawText) {
+      // Remove comentários de linha // ... e de bloco /* ... */
+      const noComments = rawText
+        .replace(/\/\*[\s\S]*?\*\//g, '')
+        .replace(/^\s*\/\/.*$/gm, '');
+
+      const firstBrace = noComments.indexOf('{');
+      const lastBrace = noComments.lastIndexOf('}');
+      if (firstBrace === -1 || lastBrace === -1) {
+        throw new Error('Bloco { ... } não encontrado');
+      }
+
+      let objStr = noComments.slice(firstBrace, lastBrace + 1);
+      // Converte chaves JS sem aspas em JSON válido e remove vírgula sobrando antes de }
+      objStr = objStr
+        .replace(/([{,]\s*)([a-zA-Z0-9_]+)\s*:/g, '$1"$2":')
+        .replace(/,\s*}/g, '}');
+
+      const parsed = JSON.parse(objStr);
+      if (!parsed.apiKey || !parsed.projectId) {
+        throw new Error('Campos apiKey e projectId obrigatórios');
+      }
+      return parsed;
+    }
+
     function checkUrlCloudParam() {
       try {
         const params = new URLSearchParams(window.location.search);
@@ -1780,7 +2318,6 @@
           const parsed = JSON.parse(decoded);
           if (parsed && parsed.apiKey && parsed.projectId) {
             localStorage.setItem(CLOUD_CONFIG_KEY, JSON.stringify(parsed));
-            // Limpa parâmetro da URL para ficar limpa
             window.history.replaceState({}, document.title, window.location.pathname);
           }
         }
@@ -1790,14 +2327,17 @@
     }
 
     function resolveFirebaseConfig() {
-      // 1. Prioriza configuração salva pelo usuário (GitHub Pages)
+      if (EMBEDDED_FIREBASE_CONFIG && EMBEDDED_FIREBASE_CONFIG.apiKey) {
+        return EMBEDDED_FIREBASE_CONFIG;
+      }
       const savedCustom = localStorage.getItem(CLOUD_CONFIG_KEY);
       if (savedCustom) {
         try {
           return JSON.parse(savedCustom);
-        } catch (e) {}
+        } catch (e) {
+          localStorage.removeItem(CLOUD_CONFIG_KEY);
+        }
       }
-      // 2. Fallback para variável de ambiente se disponível
       if (typeof __firebase_config !== 'undefined' && __firebase_config) {
         try {
           return JSON.parse(__firebase_config);
@@ -1845,13 +2385,11 @@
         }
 
         const appId = typeof __app_id !== 'undefined' ? __app_id : 'medicacao-theo-shared';
-        // Caminho público compartilhado entre Pai e Mãe para este aplicativo
         cloudDocRef = doc(cloudDb, 'artifacts', appId, 'public', 'data', 'shared_state', 'theo_plano_v1');
 
         unsubscribeCloud = onSnapshot(cloudDocRef, (snap) => {
           updateCloudBadge('connected', 'Nuvem Sincronizada');
           if (!snap.exists()) {
-            // Primeiro acesso na nuvem: envia o estado atual
             window.pushStateToCloud();
             return;
           }
@@ -1859,7 +2397,6 @@
           if (remoteData && remoteData.payloadJson) {
             try {
               const parsedRemote = JSON.parse(remoteData.payloadJson);
-              // Preserva apenas a escolha local de quem está segurando o aparelho (Pai ou Mãe)
               const localCaregiver = appState.caregiver;
               isApplyingRemoteUpdate = true;
               appState = {
@@ -1883,6 +2420,7 @@
         });
       } catch (err) {
         console.error('Erro ao iniciar Firebase:', err);
+        localStorage.removeItem(CLOUD_CONFIG_KEY);
         updateCloudBadge('error', 'Config. Nuvem Inválida');
       }
     }
@@ -1890,7 +2428,6 @@
     window.pushStateToCloud = async function() {
       if (!cloudDocRef || isApplyingRemoteUpdate) return;
       try {
-        // Não envia o papel local 'caregiver' como fixo, pois cada aparelho tem o seu
         const stateToSync = { ...appState };
         await setDoc(cloudDocRef, {
           payloadJson: JSON.stringify(stateToSync),
@@ -1921,22 +2458,12 @@
         return;
       }
       try {
-        // Permite colar tanto JSON puro quanto snippet JS "const firebaseConfig = { ... };"
-        const firstBrace = raw.indexOf('{');
-        const lastBrace = raw.lastIndexOf('}');
-        if (firstBrace === -1 || lastBrace === -1) throw new Error('Objeto não encontrado');
-        let objStr = raw.slice(firstBrace, lastBrace + 1);
-        // Converte chaves sem aspas para JSON válido se necessário
-        objStr = objStr.replace(/([{,]\s*)([a-zA-Z0-9_]+)\s*:/g, '$1"$2":');
-        const parsed = JSON.parse(objStr);
-        if (!parsed.apiKey || !parsed.projectId) {
-          throw new Error('Campos apiKey e projectId obrigatórios');
-        }
+        const parsed = parseFirebaseSnippet(raw);
         localStorage.setItem(CLOUD_CONFIG_KEY, JSON.stringify(parsed));
         await initCloudSync();
         showToast('Nuvem conectada! Agora Pai e Mãe sincronizam em tempo real.', 'success');
       } catch (e) {
-        showToast('Formato inválido. Copie o bloco { apiKey: ..., projectId: ... } do Firebase.', 'error');
+        showToast('Formato inválido. Copie apenas o bloco { apiKey: ..., projectId: ... }.', 'error');
       }
     };
 
@@ -1969,7 +2496,6 @@
       showToast('Configuração de nuvem removida deste aparelho.', 'info');
     };
 
-    // Inicia conexão automaticamente após carregar
     setTimeout(initCloudSync, 150);
   </script>
 </body>
